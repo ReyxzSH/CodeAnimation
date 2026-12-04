@@ -1,4 +1,3 @@
-
 name: Build CodeAnimation APK
 
 on:
@@ -8,12 +7,11 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip -q CodeAnimation-Android-Project.zip
+        run: unzip -q kode-ke-mp4-apk-project.zip
 
       - uses: actions/setup-node@v4
         with:
@@ -32,7 +30,6 @@ jobs:
         working-directory: kodemp4
         run: |
           npx cap add android
-          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: Build APK
